@@ -1,6 +1,7 @@
 import 'package:authify/core/routing/app_routes.dart';
 import 'package:authify/core/styling/app_colors.dart';
 import 'package:authify/core/styling/app_styles.dart';
+import 'package:authify/core/utils/app_validators.dart';
 import 'package:authify/core/widgets/custom_text_field.dart';
 import 'package:authify/core/widgets/primary_button_widget.dart';
 import 'package:flutter/material.dart';
@@ -86,12 +87,7 @@ class _ForgetPasswordState extends State<ForgetPassword> {
                   CustomTextField(
                     hintText: "Enter Your Email",
                     controller: emailController,
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return "Please Enter Your Email";
-                      }
-                      return null;
-                    },
+                    validator: AppValidators.email,
                   ),
                   SizedBox(height: 30.h),
                   PrimayButtonWidget(

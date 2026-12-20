@@ -1,6 +1,7 @@
 import 'package:authify/core/routing/app_routes.dart';
 import 'package:authify/core/styling/app_colors.dart';
 import 'package:authify/core/styling/app_styles.dart';
+import 'package:authify/core/utils/app_validators.dart';
 import 'package:authify/core/widgets/custom_text_field.dart';
 import 'package:authify/core/widgets/primary_button_widget.dart';
 import 'package:authify/feature/sign%20in/presentation/widgets/google_sign_in.dart';
@@ -17,15 +18,22 @@ class SignInPage extends StatefulWidget {
 
 class _SignInPageState extends State<SignInPage> {
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
-  late TextEditingController emailController = TextEditingController();
-  late TextEditingController passwordController = TextEditingController();
+  late final TextEditingController emailController;
+  late final TextEditingController passwordController;
   bool isPasswordHidden = true;
 
   @override
   void initState() {
+    super.initState();
     emailController = TextEditingController();
     passwordController = TextEditingController();
-    super.initState();
+  }
+
+  @override
+  void dispose() {
+    emailController.dispose();
+    passwordController.dispose();
+    super.dispose();
   }
 
   @override
@@ -49,27 +57,14 @@ class _SignInPageState extends State<SignInPage> {
                 CustomTextField(
                   hintText: "Enter Your Email",
                   controller: emailController,
-                  validator: (value) {
-                    if (value!.isEmpty) {
-                      return "Please Enter Your Email";
-                    }
-                    return null;
-                  },
+                  validator: AppValidators.email,
                 ),
 
                 const SizedBox(height: 25),
                 CustomTextField(
                   hintText: "Enter Your Password",
                   controller: passwordController,
-                  validator: (value) {
-                    if (value!.isEmpty) {
-                      return "Please Enter Your password";
-                    }
-                    if (value.length < 8) {
-                      return "Password must be at least 8 characters";
-                    }
-                    return null;
-                  },
+                  validator: AppValidators.password,
                   isPassword: isPasswordHidden,
                   suffixIcon: IconButton(
                     onPressed: () {
@@ -100,7 +95,14 @@ class _SignInPageState extends State<SignInPage> {
                     ),
                   ),
                 ),
-                PrimayButtonWidget(buttonText: "Login", onPress: () {}),
+                PrimayButtonWidget(
+                  buttonText: "Login",
+                  onPress: () {
+                    if (formKey.currentState!.validate()) {
+                      // Handle login action
+                    }
+                  },
+                ),
                 const SizedBox(height: 20),
                 Divider(radius: BorderRadius.circular(100)),
                 const SizedBox(height: 40),

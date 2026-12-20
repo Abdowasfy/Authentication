@@ -149,7 +149,7 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
                     onPress: () {
                       focusNode.unfocus();
                       if (formKey.currentState!.validate()) {
-                        // Handle OTP verification
+                        GoRouter.of(context).push(AppRoutes.newpassword);
                       }
                     },
                   ),

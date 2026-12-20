@@ -1,6 +1,7 @@
 import 'package:authify/core/routing/app_routes.dart';
 import 'package:authify/core/styling/app_colors.dart';
 import 'package:authify/core/styling/app_styles.dart';
+import 'package:authify/core/utils/app_validators.dart';
 import 'package:authify/core/widgets/custom_text_field.dart';
 import 'package:authify/core/widgets/primary_button_widget.dart';
 import 'package:authify/feature/sign%20in/presentation/widgets/google_sign_in.dart';
@@ -62,37 +63,19 @@ class _SignUpPageState extends State<SignUpPage> {
                 CustomTextField(
                   hintText: "Username",
                   controller: usernameController,
-                  validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return "Please Enter Your Username";
-                    }
-                    return null;
-                  },
+                  validator: AppValidators.username,
                 ),
                 SizedBox(height: 18.h),
                 CustomTextField(
                   hintText: "Enter Your Email",
                   controller: emailController,
-                  validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return "Please Enter Your Email";
-                    }
-                    return null;
-                  },
+                  validator: AppValidators.email,
                 ),
                 SizedBox(height: 18.h),
                 CustomTextField(
                   hintText: "Enter Your Password",
                   controller: passwordController,
-                  validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return "Please Enter Your password";
-                    }
-                    if (value.length < 8) {
-                      return "Password must be at least 8 characters";
-                    }
-                    return null;
-                  },
+                  validator: AppValidators.password,
                   isPassword: isPasswordHidden,
                   suffixIcon: IconButton(
                     onPressed: () {
@@ -112,15 +95,10 @@ class _SignUpPageState extends State<SignUpPage> {
                 CustomTextField(
                   hintText: "Confirm password",
                   controller: confirmPasswordController,
-                  validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return "Please Confirm Your Password";
-                    }
-                    if (value != passwordController.text) {
-                      return "Passwords do not match";
-                    }
-                    return null;
-                  },
+                  validator: (value) => AppValidators.confirmPassword(
+                    value,
+                    passwordController.text,
+                  ),
                   isPassword: isConfirmPasswordHidden,
                   suffixIcon: IconButton(
                     onPressed: () {
