@@ -1,15 +1,27 @@
 import 'package:authify/core/routing/app_routes.dart';
 import 'package:authify/feature/sign%20in/presentation/pages/sign_in_page.dart';
+import 'package:authify/feature/sign%20up/presentation/pages/sign_up_page.dart';
+import 'package:authify/feature/splash/presentation/pages/splash_page.dart';
 import 'package:go_router/go_router.dart';
 
 class RouterGenerationConfig {
   static GoRouter goRouter = GoRouter(
-    initialLocation: AppRoutes.signinpage,
+    initialLocation: AppRoutes.splashscreen,
     routes: [
+      GoRoute(
+        path: AppRoutes.splashscreen,
+        name: AppRoutes.splashscreen,
+        builder: (context, state) => const SplashPage(),
+      ),
       GoRoute(
         path: AppRoutes.signinpage,
         name: AppRoutes.signinpage,
         builder: (context, state) => const SignInPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.signuppage,
+        name: AppRoutes.signuppage,
+        builder: (context, state) => const SignUpPage(),
       ),
     ],
   );
