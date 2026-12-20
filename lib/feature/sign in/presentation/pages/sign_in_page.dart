@@ -90,7 +90,7 @@ class _SignInPageState extends State<SignInPage> {
                   alignment: Alignment.centerRight,
                   child: TextButton(
                     onPressed: () {
-                      // GoRouter.of(context).push(AppRoutes.forgetPasswordScreen);
+                      GoRouter.of(context).push(AppRoutes.forgetPasswordScreen);
                     },
                     child: Text(
                       "Forgot password?",

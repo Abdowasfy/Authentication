@@ -1,4 +1,5 @@
 import 'package:authify/core/routing/app_routes.dart';
+import 'package:authify/feature/forget_password/presentation/pages/forget_password.dart';
 import 'package:authify/feature/sign%20in/presentation/pages/sign_in_page.dart';
 import 'package:authify/feature/sign%20up/presentation/pages/sign_up_page.dart';
 import 'package:authify/feature/splash/presentation/pages/splash_page.dart';
@@ -22,6 +23,11 @@ class RouterGenerationConfig {
         path: AppRoutes.signuppage,
         name: AppRoutes.signuppage,
         builder: (context, state) => const SignUpPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.forgetPasswordScreen,
+        name: AppRoutes.forgetPasswordScreen,
+        builder: (context, state) => const ForgetPassword(),
       ),
     ],
   );
