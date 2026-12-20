@@ -98,7 +98,7 @@ class _ForgetPasswordState extends State<ForgetPassword> {
                     buttonText: "Send Code",
                     onPress: () {
                       if (formKey.currentState!.validate()) {
-                        // Handle send code action
+                        GoRouter.of(context).push(AppRoutes.verifyOtpScreen);
                       }
                     },
                   ),
