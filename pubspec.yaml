@@ -39,6 +39,7 @@ dependencies:
   flutter_svg: ^2.3.4
   lottie: ^3.7.0
   pinput: ^6.0.2
+  flutter_bloc: ^9.1.2
 
 dev_dependencies:
   flutter_test:

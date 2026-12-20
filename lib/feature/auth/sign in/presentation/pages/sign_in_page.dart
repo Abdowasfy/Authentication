@@ -4,7 +4,7 @@ import 'package:authify/core/styling/app_styles.dart';
 import 'package:authify/core/utils/app_validators.dart';
 import 'package:authify/core/widgets/custom_text_field.dart';
 import 'package:authify/core/widgets/primary_button_widget.dart';
-import 'package:authify/feature/sign%20in/presentation/widgets/google_sign_in.dart';
+import 'package:authify/feature/auth/sign%20in/presentation/widgets/google_sign_in.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
@@ -99,7 +99,7 @@ class _SignInPageState extends State<SignInPage> {
                   buttonText: "Login",
                   onPress: () {
                     if (formKey.currentState!.validate()) {
-                      // Handle login action
+                      context.go(AppRoutes.homePage);
                     }
                   },
                 ),
