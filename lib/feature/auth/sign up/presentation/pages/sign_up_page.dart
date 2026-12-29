@@ -5,7 +5,10 @@ import 'package:authify/core/utils/app_validators.dart';
 import 'package:authify/core/widgets/custom_text_field.dart';
 import 'package:authify/core/widgets/primary_button_widget.dart';
 import 'package:authify/feature/auth/sign%20in/presentation/widgets/google_sign_in.dart';
+import 'package:authify/feature/auth/sign%20up/presentation/cubit/sign_up_cubit.dart';
+import 'package:authify/feature/auth/sign%20up/presentation/cubit/sign_up_state.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
@@ -115,12 +118,37 @@ class _SignUpPageState extends State<SignUpPage> {
                   ),
                 ),
                 SizedBox(height: 25.h),
-                PrimayButtonWidget(
-                  buttonText: "Register",
-                  onPress: () {
-                    if (formKey.currentState!.validate()) {
-                      // Handle sign up action
+                BlocConsumer<SignUpCubit, SignUpState>(
+                  listener: (context, state) {
+                    if (state is SignUpSuccess) {
+                      context.go(AppRoutes.signinpage);
                     }
+
+                    if (state is SignUpFailure) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text(state.errorMessage),
+                        ),
+                      );
+                    }
+                  },
+                  builder: (context, state) {
+                    return PrimayButtonWidget(
+                      buttonText: state is SignUpLoading
+                          ? "Loading..."
+                          : "Register",
+                      onPress: state is SignUpLoading
+                          ? null
+                          : () {
+                              if (formKey.currentState!.validate()) {
+                                context.read<SignUpCubit>().signUp(
+                                      username: usernameController.text.trim(),
+                                      email: emailController.text.trim(),
+                                      password: passwordController.text,
+                                    );
+                              }
+                            },
+                    );
                   },
                 ),
                 SizedBox(height: 20.h),

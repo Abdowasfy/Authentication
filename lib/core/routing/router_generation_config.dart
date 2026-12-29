@@ -3,6 +3,7 @@ import 'package:authify/feature/auth/forget_password/presentation/pages/forget_p
 import 'package:authify/feature/auth/new_password/presentation/pages/new_password.dart';
 import 'package:authify/feature/auth/sign%20in/presentation/cubit/sign_in_cubit.dart';
 import 'package:authify/feature/auth/sign%20in/presentation/pages/sign_in_page.dart';
+import 'package:authify/feature/auth/sign%20up/presentation/cubit/sign_up_cubit.dart';
 import 'package:authify/feature/auth/sign%20up/presentation/pages/sign_up_page.dart';
 import 'package:authify/feature/auth/splash/presentation/pages/splash_page.dart';
 import 'package:authify/feature/auth/verify/presentation/pages/verify_otp_page.dart';
@@ -30,7 +31,10 @@ class RouterGenerationConfig {
       GoRoute(
         path: AppRoutes.signuppage,
         name: AppRoutes.signuppage,
-        builder: (context, state) => const SignUpPage(),
+        builder: (context, state) => BlocProvider(
+          create: (context) => SignUpCubit(),
+          child: const SignUpPage(),
+        ),
       ),
       GoRoute(
         path: AppRoutes.forgetPasswordScreen,

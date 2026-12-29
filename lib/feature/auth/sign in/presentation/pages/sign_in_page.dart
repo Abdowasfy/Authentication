@@ -4,8 +4,11 @@ import 'package:authify/core/styling/app_styles.dart';
 import 'package:authify/core/utils/app_validators.dart';
 import 'package:authify/core/widgets/custom_text_field.dart';
 import 'package:authify/core/widgets/primary_button_widget.dart';
+import 'package:authify/feature/auth/sign%20in/presentation/cubit/sign_in_cubit.dart';
+import 'package:authify/feature/auth/sign%20in/presentation/cubit/sign_in_state.dart';
 import 'package:authify/feature/auth/sign%20in/presentation/widgets/google_sign_in.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
@@ -18,8 +21,10 @@ class SignInPage extends StatefulWidget {
 
 class _SignInPageState extends State<SignInPage> {
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
+
   late final TextEditingController emailController;
   late final TextEditingController passwordController;
+
   bool isPasswordHidden = true;
 
   @override
@@ -40,7 +45,10 @@ class _SignInPageState extends State<SignInPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 16.h),
+        padding: EdgeInsets.symmetric(
+          horizontal: 20.w,
+          vertical: 16.h,
+        ),
         child: Form(
           key: formKey,
           child: SingleChildScrollView(
@@ -48,10 +56,12 @@ class _SignInPageState extends State<SignInPage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const SizedBox(height: 70),
+
                 Text(
                   'Welcome back! \nAgain!',
                   style: AppStyles.primaryMeadLineStyle,
                 ),
+
                 const SizedBox(height: 130),
 
                 CustomTextField(
@@ -61,6 +71,7 @@ class _SignInPageState extends State<SignInPage> {
                 ),
 
                 const SizedBox(height: 25),
+
                 CustomTextField(
                   hintText: "Enter Your Password",
                   controller: passwordController,
@@ -80,12 +91,14 @@ class _SignInPageState extends State<SignInPage> {
                     ),
                   ),
                 ),
+
                 const SizedBox(height: 10),
+
                 Align(
                   alignment: Alignment.centerRight,
                   child: TextButton(
                     onPressed: () {
-                      GoRouter.of(context).push(AppRoutes.forgetPasswordScreen);
+                      context.push(AppRoutes.forgetPasswordScreen);
                     },
                     child: Text(
                       "Forgot password?",
@@ -95,19 +108,52 @@ class _SignInPageState extends State<SignInPage> {
                     ),
                   ),
                 ),
-                PrimayButtonWidget(
-                  buttonText: "Login",
-                  onPress: () {
-                    if (formKey.currentState!.validate()) {
+
+                BlocConsumer<SignInCubit, SignInState>(
+                  listener: (context, state) {
+                    if (state is SignInSuccess) {
                       context.go(AppRoutes.homePage);
                     }
+
+                    if (state is SignInFailure) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text(state.errorMessage),
+                        ),
+                      );
+                    }
+                  },
+                  builder: (context, state) {
+                    return PrimayButtonWidget(
+                      buttonText: state is SignInLoading
+                          ? "Loading..."
+                          : "Login",
+                      onPress: state is SignInLoading
+                          ? null
+                          : () {
+                              if (formKey.currentState!.validate()) {
+                                context.read<SignInCubit>().signIn(
+                                      email: emailController.text.trim(),
+                                      password: passwordController.text,
+                                    );
+                              }
+                            },
+                    );
                   },
                 ),
+
                 const SizedBox(height: 20),
-                Divider(radius: BorderRadius.circular(100)),
+
+                Divider(
+                  radius: BorderRadius.circular(100),
+                ),
+
                 const SizedBox(height: 40),
+
                 GoogleSignIn(),
+
                 const SizedBox(height: 100),
+
                 Center(
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -120,7 +166,7 @@ class _SignInPageState extends State<SignInPage> {
                       ),
                       TextButton(
                         onPressed: () {
-                          GoRouter.of(context).push(AppRoutes.signuppage);
+                          context.push(AppRoutes.signuppage);
                         },
                         child: Text(
                           "Register Now",
